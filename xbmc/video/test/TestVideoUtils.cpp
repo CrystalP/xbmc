@@ -1228,13 +1228,14 @@ TEST_F(TestMakeVideoSettingsDefault, KeepsDefaultFlagWhenCopyingPerVideoSettings
   const auto appPlayer{CServiceBroker::GetAppComponents().GetComponent<CApplicationPlayer>()};
   ASSERT_TRUE(appPlayer->OpenFile(m_item, CPlayerOptions{}, factory, "VideoPlayer", m_callback));
   ASSERT_TRUE(m_callback.WaitUntilDone());
-  ASSERT_EQ(std::optional<bool>{false}, appPlayer->GetVideoSettings().m_isDefaultVideoSettings);
+  ASSERT_EQ(std::optional<bool>{false},
+            appPlayer->GetVideoSettings().m_useAutomaticSubtitleVisibility);
 
   VIDEO::UTILS::MakeVideoSettingsDefault();
 
   const CVideoSettings& defaults{CMediaSettings::GetInstance().GetDefaultVideoSettings()};
   EXPECT_FLOAT_EQ(60.0f, defaults.m_Brightness);
-  EXPECT_EQ(std::optional<bool>{true}, defaults.m_isDefaultVideoSettings);
+  EXPECT_EQ(std::optional<bool>{true}, defaults.m_useAutomaticSubtitleVisibility);
   EXPECT_EQ(-1, defaults.m_AudioStream);
   EXPECT_EQ(-1, defaults.m_SubtitleStream);
 }

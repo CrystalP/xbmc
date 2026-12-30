@@ -1165,8 +1165,8 @@ void CVideoPlayer::OpenDefaultStreams(bool reset)
 
   // enable or disable subtitles
   bool visible = m_processInfo->GetVideoSettings().m_SubtitleOn;
-  const bool isDefaultVideosettings =
-      m_processInfo->GetVideoSettings().m_isDefaultVideoSettings.value_or(true);
+  const bool autoSubVisibility =
+      m_processInfo->GetVideoSettings().m_useAutomaticSubtitleVisibility.value_or(true);
 
   // open subtitle stream
   SelectionStream as = m_SelectionStreams.Get(StreamType::AUDIO, GetAudioStream());
@@ -1183,7 +1183,7 @@ void CVideoPlayer::OpenDefaultStreams(bool reset)
       valid = true;
       // default settings: let the predicates control sub visibility
       // video specific settings: respect the user's choice
-      if (isDefaultVideosettings)
+      if (autoSubVisibility)
       {
         if (!psp.relevant(stream))
           visible = false;
@@ -4390,7 +4390,7 @@ void CVideoPlayer::SetSubtitleVisible(bool bVisible)
       std::make_shared<CDVDMsgBool>(CDVDMsg::PLAYER_SET_SUBTITLESTREAM_VISIBLE, bVisible));
   CVideoSettings settings{m_processInfo->GetVideoSettings()};
   settings.m_SubtitleOn = bVisible;
-  settings.m_isDefaultVideoSettings = false;
+  settings.m_useAutomaticSubtitleVisibility = false;
   m_processInfo->SetVideoSettings(settings);
   CServiceBroker::GetAnnouncementManager()->Announce(
       ANNOUNCEMENT::PlayerEvent{ANNOUNCEMENT::EVENT::PLAYER::PropertiesChanged{

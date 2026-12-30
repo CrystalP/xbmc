@@ -61,7 +61,7 @@ bool CMediaSettings::Load(const TiXmlNode *settings)
 
   std::unique_lock lock(m_critical);
 
-  m_defaultVideoSettings.m_isDefaultVideoSettings = true;
+  m_defaultVideoSettings.m_useAutomaticSubtitleVisibility = true;
   const TiXmlElement *pElement = settings->FirstChildElement("defaultvideosettings");
   if (pElement)
   {

@@ -6825,7 +6825,7 @@ bool CVideoDatabase::GetVideoSettings(int idFile, CVideoSettings &settings)
       settings.m_declaredOn = m_pDS->fv("DeclaredOn").get_asString();
       settings.m_detectedWhenDeclared = m_pDS->fv("DetectedWhenDeclared").get_asFloat();
       m_pDS->close();
-      settings.m_isDefaultVideoSettings = false;
+      settings.m_useAutomaticSubtitleVisibility = false;
       return true;
     }
     m_pDS->close();

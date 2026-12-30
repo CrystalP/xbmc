@@ -232,6 +232,12 @@ public:
 
   bool operator!=(const CVideoSettings &right) const;
 
+  //! \brief Declare \p ratio as what the content is, stamping the two members above.
+  void DeclareAspect(float ratio, float detectedNow);
+
+  //! \brief Withdraw the declaration and the provenance that travelled with it.
+  void ClearDeclaredAspect();
+
   EINTERLACEMETHOD m_InterlaceMethod;
   ESCALINGMETHOD m_ScalingMethod;
   int m_ViewMode; // current view mode
@@ -273,14 +279,13 @@ public:
   //! \brief What detection reported at the moment of declaring, or 0 if it had no answer.
   float m_detectedWhenDeclared{0.0f};
 
-  //! \brief Declare \p ratio as what the content is, stamping the two members above.
-  void DeclareAspect(float ratio, float detectedNow);
+  // Special non-serialized fields
 
-  //! \brief Withdraw the declaration and the provenance that travelled with it.
-  void ClearDeclaredAspect();
-
+  //! \brief Allow playback to determine subtitle visibility using the global preference and
+  //!        stream rules. Treated as true when unset.
+  //!        When false, playback uses m_SubtitleOn directly.
   std::optional<bool>
-      m_isDefaultVideoSettings; //!< true: default video settings, false: video specific
+      m_useAutomaticSubtitleVisibility;
 };
 
 class CCriticalSection;

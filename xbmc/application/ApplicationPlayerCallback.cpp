@@ -628,7 +628,7 @@ bool ShouldStoreVideoSettings(const CVideoSettings& currentVideoSettings,
   // Remember the user's explicit subtitle visibility choices across playbacks.
   // Saving other video settings also preserves the current subtitle visibility.
   //! @todo track subtitle state override by user separately.
-  if (!currentVideoSettings.m_isDefaultVideoSettings.value_or(true))
+  if (!currentVideoSettings.m_useAutomaticSubtitleVisibility.value_or(true))
     return true;
 
   // Ignore automatic sub visibility changes made when playback starts.
