@@ -1216,6 +1216,7 @@ void CVideoPlayer::OpenDefaultStreams(bool reset)
     if (valid && !visible)
       SetEnableStream(m_CurrentSubtitle, false);
 
+    m_processInfo->GetVideoSettingsLocked().SetSubtitleVisible(visible);
     SetSubtitleVisibleInternal(visible);
   }
 
@@ -4387,7 +4388,10 @@ void CVideoPlayer::SetSubtitleVisible(bool bVisible)
 {
   m_messenger.Put(
       std::make_shared<CDVDMsgBool>(CDVDMsg::PLAYER_SET_SUBTITLESTREAM_VISIBLE, bVisible));
-  m_processInfo->GetVideoSettingsLocked().SetSubtitleVisible(bVisible);
+  CVideoSettings settings{m_processInfo->GetVideoSettings()};
+  settings.m_SubtitleOn = bVisible;
+  settings.m_isDefaultVideoSettings = false;
+  m_processInfo->SetVideoSettings(settings);
   CServiceBroker::GetAnnouncementManager()->Announce(
       ANNOUNCEMENT::PlayerEvent{ANNOUNCEMENT::EVENT::PLAYER::PropertiesChanged{
           .streams = AnnouncedStreams(), .subtitleEnabled = bVisible}});

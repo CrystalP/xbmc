@@ -622,15 +622,27 @@ void CApplicationPlayerCallback::RequestVideoSettings(const CFileItem& fileItem)
   }
 }
 
+bool ShouldStoreVideoSettings(const CVideoSettings& currentVideoSettings,
+                              const CVideoSettings& appDefaultSettings)
+{
+  // Remember the user's explicit subtitle visibility choices across playbacks.
+  // Saving other video settings also preserves the current subtitle visibility.
+  //! @todo track subtitle state override by user separately.
+  if (!currentVideoSettings.m_isDefaultVideoSettings.value_or(true))
+    return true;
+
+  // Ignore automatic sub visibility changes made when playback starts.
+  CVideoSettings comparison{currentVideoSettings};
+  comparison.m_SubtitleOn = appDefaultSettings.m_SubtitleOn;
+  return comparison != appDefaultSettings;
+}
+
 void CApplicationPlayerCallback::StoreVideoSettings(const CFileItem& fileItem,
                                                     const CVideoSettings& vs)
 {
-  if (vs != CMediaSettings::GetInstance().GetDefaultVideoSettings())
-  {
+  const CVideoSettings& defaults = CMediaSettings::GetInstance().GetDefaultVideoSettings();
+  if (ShouldStoreVideoSettings(vs, defaults))
     VIDEO::LIBRARY::SetVideoSettings(fileItem, vs);
-  }
   else
-  {
     VIDEO::LIBRARY::EraseVideoSettings(fileItem);
-  }
 }

@@ -370,6 +370,24 @@ TEST_F(TestVideoPlayer, SubtitleSelectionSurvivesTheStreamBeingClosed)
   EXPECT_EQ(1, player.GetSubtitle());
 }
 
+TEST_F(TestVideoPlayer, ManualSubtitleVisibilityIsVideoSpecific)
+{
+  CTestPlayerCallback callback;
+  CTestVideoPlayer player(callback);
+  auto settings = player.GetVideoSettings();
+  settings.m_isDefaultVideoSettings = true;
+  settings.m_SubtitleOn = true;
+  player.SetVideoSettings(settings);
+
+  player.SetSubtitleVisible(false);
+  EXPECT_FALSE(player.GetVideoSettings().m_SubtitleOn);
+  EXPECT_EQ(std::optional<bool>{false}, player.GetVideoSettings().m_isDefaultVideoSettings);
+
+  player.SetSubtitleVisible(true);
+  EXPECT_TRUE(player.GetVideoSettings().m_SubtitleOn);
+  EXPECT_EQ(std::optional<bool>{false}, player.GetVideoSettings().m_isDefaultVideoSettings);
+}
+
 TEST_F(TestVideoPlayer, SubtitleSelectionDoesNotLeakIntoTheNextPlayback)
 {
   CTestPlayerCallback playercallback;
