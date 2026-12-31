@@ -645,6 +645,17 @@
         </setting>
       </group>
       <group id="2" label="287">
+        <setting id="subtitles.defaultvisibility" type="integer" label="483" help="484">
+          <level>0</level>
+          <default>1</default> <!-- Auto -->
+          <constraints>
+            <options>
+              <option label="351">0</option> <!-- Off -->
+              <option label="16316">1</option> <!-- Auto -->
+            </options>
+          </constraints>
+          <control type="spinner" format="integer"/>
+        </setting>
         <setting id="locale.subtitlelanguage" type="string" label="286" help="36120">
           <level>0</level>
           <default>forced_only</default>

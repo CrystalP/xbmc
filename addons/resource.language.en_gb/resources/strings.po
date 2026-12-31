@@ -2310,7 +2310,15 @@ msgctxt "#482"
 msgid "About Kodi"
 msgstr ""
 
-#empty strings from id 483 to 484
+#: system/settings/settings.xml
+msgctxt "#483"
+msgid "Default visibility"
+msgstr ""
+
+#: system/settings/settings.xml
+msgctxt "#484"
+msgid "Subtitle visibility for videos without saved video settings.[CR][Off] Hide subtitles. [Auto] Determine visibility from language preferences and stream attributes."
+msgstr ""
 
 msgctxt "#485"
 msgid "Delete album"

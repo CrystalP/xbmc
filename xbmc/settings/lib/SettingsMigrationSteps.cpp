@@ -80,12 +80,27 @@ public:
   }
 };
 
+class CSettingsMigrationToV6 : public ISettingsMigrationStep
+{
+public:
+  int TargetVersion() const override { return 6; }
+  bool Apply(TiXmlElement* root) override
+  {
+    constexpr std::string_view oldSettingId = "defaultvideosettings.showsubtitles";
+    constexpr std::string_view newSettingId = "subtitles.visibility";
+
+    return FAILURE != ConvertSettingBoolToInt(root, oldSettingId, newSettingId,
+                                              {.m_default = 1, .m_false = 0, .m_true = 1});
+  }
+};
+
 MigrationStepList BuildMigrationSteps()
 {
   return {
       std::make_shared<CSettingsMigrationToV3>(),
       std::make_shared<CSettingsMigrationToV4>(),
       std::make_shared<CSettingsMigrationToV5>(),
+      std::make_shared<CSettingsMigrationToV6>(),
   };
 }
 

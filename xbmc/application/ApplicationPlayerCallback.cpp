@@ -32,6 +32,7 @@
 #include "profiles/ProfileManager.h"
 #include "settings/AdvancedSettings.h"
 #include "settings/MediaSettings.h"
+#include "settings/Settings.h"
 #include "settings/SettingsComponent.h"
 #include "storage/MediaManager.h"
 #include "utils/ItemProperties.h"
@@ -607,8 +608,11 @@ void CApplicationPlayerCallback::RequestVideoSettings(const CFileItem& fileItem)
     // Load stored settings if they exist, otherwise use default
     CVideoSettings vs;
     if (!dbs.GetVideoSettings(fileItem, vs))
+    {
       vs = CMediaSettings::GetInstance().GetDefaultVideoSettings();
-
+      vs.m_SubtitleOn = CServiceBroker::GetSettingsComponent()->GetSettings()->GetInt(
+                            CSettings::SETTING_SUBTITLES_VISIBILITY) != 0;
+    }
     auto& components = CServiceBroker::GetAppComponents();
     const auto appPlayer = components.GetComponent<CApplicationPlayer>();
     appPlayer->SetVideoSettings(vs);

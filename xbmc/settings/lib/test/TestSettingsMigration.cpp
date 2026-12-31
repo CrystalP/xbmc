@@ -286,3 +286,48 @@ TEST_P(TestSettingsMigrationToV5ApplicationKeyboard, MigratesTvosKeyboardSetting
 INSTANTIATE_TEST_SUITE_P(TestSettingsMigration,
                          TestSettingsMigrationToV5ApplicationKeyboard,
                          testing::Values("true", "false"));
+
+struct GenericSettingsMigrationTest
+{
+  int fromVersion;
+  int toVersion;
+  std::string_view settings;
+  std::string_view expectedSettings;
+};
+
+constexpr GenericSettingsMigrationTest genericMigrationTests[]{
+    // Version 6 - subtitle default language
+    {5, 6, R"(<defaultvideosettings><showsubtitles>true</showsubtitles></defaultvideosettings>)",
+     R"(<defaultvideosettings /><setting id="subtitles.defaultvisibility" default="true">1</setting>)"},
+    {5, 6, R"(<defaultvideosettings><showsubtitles>false</showsubtitles></defaultvideosettings>)",
+     R"(<defaultvideosettings /><setting id="subtitles.defaultvisibility">0</setting>)"},
+};
+
+class TestGenericSettingsMigration
+  : public testing::WithParamInterface<GenericSettingsMigrationTest>,
+    public testing::Test
+{
+};
+
+TEST_P(TestGenericSettingsMigration, SettingsComparison)
+{
+  const auto& params = GetParam();
+  std::string prefix = R"(<settings version=")" + std::to_string(params.fromVersion) + R"(">)";
+  prefix.append(R"(<setting id="lookandfeel.skin">skin.estuary</setting>)");
+
+  const std::string xml = prefix + std::string{params.settings} + "</settings>";
+  const std::string expectedXml = prefix + std::string{params.expectedSettings} + "</settings>";
+
+  CXBMCTinyXML doc;
+  ASSERT_TRUE(doc.Parse(xml));
+
+  CSettingsMigration migration;
+  ASSERT_TRUE(migration.UpdateXMLSettings(doc.RootElement(), params.fromVersion, params.toVersion));
+
+  EXPECT_EQ(expectedXml, XMLUtils::NodeStringSerialization(doc.RootElement(),
+                                                           XMLUtils::SerializationFormat::COMPACT));
+}
+
+INSTANTIATE_TEST_SUITE_P(TestSettingsMigration,
+                         TestGenericSettingsMigration,
+                         testing::ValuesIn(genericMigrationTests));

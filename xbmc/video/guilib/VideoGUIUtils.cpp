@@ -711,9 +711,15 @@ void MakeVideoSettingsDefault(const std::function<void(CVideoSettings&)>& forget
           }))
     return;
 
-  const auto appPlayer{CServiceBroker::GetAppComponents().GetComponent<CApplicationPlayer>()};
   CVideoSettings& defaults{CMediaSettings::GetInstance().GetDefaultVideoSettings()};
-  defaults = appPlayer->GetVideoSettings();
+  // Preserve the global sub visibility, controlled by a different mechanism.
+  const bool origSubtitleOn = defaults.m_SubtitleOn;
+
+  const auto appPlayer{CServiceBroker::GetAppComponents().GetComponent<CApplicationPlayer>()};
+  CVideoSettings current{appPlayer->GetVideoSettings()};
+
+  defaults = current;
+  defaults.m_SubtitleOn = origSubtitleOn;
   defaults.m_useAutomaticSubtitleVisibility = true;
   defaults.m_AudioStream = -1;
   defaults.m_SubtitleStream = -1;
