@@ -66,7 +66,6 @@ constexpr auto specialAudioLangSettings = std::array{
 
 // Elements in order of appearance in the settings
 constexpr auto specialSubtitlesLangSettings = std::array{
-    SpecialLanguageSetting{subtitleLanguageSettingNone, 231},
     SpecialLanguageSetting{subtitleLanguageSettingForcedOnly, 13207},
     SpecialLanguageSetting{languageSettingOriginal, 308},
     SpecialLanguageSetting{languageSettingDefault, 309},

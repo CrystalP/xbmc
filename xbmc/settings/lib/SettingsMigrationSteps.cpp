@@ -87,10 +87,26 @@ public:
   bool Apply(TiXmlElement* root) override
   {
     constexpr std::string_view oldSettingId = "defaultvideosettings.showsubtitles";
-    constexpr std::string_view newSettingId = "subtitles.visibility";
+    constexpr std::string_view newSettingId = "subtitles.defaultvisibility";
 
-    return FAILURE != ConvertSettingBoolToInt(root, oldSettingId, newSettingId,
-                                              {.m_default = 1, .m_false = 0, .m_true = 1});
+    if (FAILURE == ConvertSettingBoolToInt(root, oldSettingId, newSettingId,
+                                          {.m_default = 1, .m_false = 0, .m_true = 1}))
+      return false;
+
+    constexpr std::string_view languageId = "locale.subtitlelanguage";
+    const TiXmlElement* language = CSettingsManager::LocateSetting(root, languageId);
+    if (!language || !language->GetText() ||
+        !StringUtils::EqualsNoCase(language->GetText(), "none"))
+      return true;
+
+    // The old language choice disabled subtitles regardless of the video visibility default.
+    if (TiXmlElement* visibility = CSettingsManager::LocateSetting(root, newSettingId);
+        visibility && !XMLUtils::RemoveNode(visibility))
+      return false;
+
+    return FAILURE !=
+           impl::ConvertSingleSetting<CSettingString, CSettingInt>(
+               root, languageId, newSettingId, [](const std::string&) { return std::pair{0, 1}; });
   }
 };
 

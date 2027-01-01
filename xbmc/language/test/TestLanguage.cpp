@@ -33,7 +33,6 @@ TEST(TestLanguagePreference, ReadsTheChoicesThatNameNoLanguage)
   EXPECT_TRUE(CLanguagePreference::ForAudio("original")->Is(Kind::Original));
   EXPECT_TRUE(CLanguagePreference::ForAudio("default")->Is(Kind::FollowUI));
 
-  EXPECT_TRUE(CLanguagePreference::ForSubtitles("none")->Is(Kind::Off));
   EXPECT_TRUE(CLanguagePreference::ForSubtitles("forced_only")->Is(Kind::ForcedOnly));
   EXPECT_TRUE(CLanguagePreference::ForSubtitles("original")->Is(Kind::Original));
   EXPECT_TRUE(CLanguagePreference::ForSubtitles("default")->Is(Kind::FollowUI));
@@ -41,19 +40,18 @@ TEST(TestLanguagePreference, ReadsTheChoicesThatNameNoLanguage)
   // The kind is what a caller acting on the choice reads, where Is answers one question about it
   EXPECT_EQ(CLanguagePreference::ForAudio("default")->GetKind(), Kind::FollowUI);
   EXPECT_EQ(CLanguagePreference::ForAudio("mediadefault")->GetKind(), Kind::MediaDefault);
-  EXPECT_EQ(CLanguagePreference::ForSubtitles("none")->GetKind(), Kind::Off);
   EXPECT_EQ(CLanguagePreference::ForSubtitles("forced_only")->GetKind(), Kind::ForcedOnly);
 
   // A default-constructed preference is the one that states nothing
   EXPECT_EQ(CLanguagePreference{}.GetKind(), Kind::FollowUI);
 
   EXPECT_TRUE(CLanguagePreference::ForAudio("mediadefault")->GetLanguage().IsUndetermined());
-  EXPECT_TRUE(CLanguagePreference::ForSubtitles("none")->GetLanguage().IsUndetermined());
 
   // The choices are not interchangeable, so neither are the values holding them
   EXPECT_NE(*CLanguagePreference::ForAudio("mediadefault"),
             *CLanguagePreference::ForAudio("original"));
-  EXPECT_NE(*CLanguagePreference::ForSubtitles("none"), *CLanguagePreference::ForSubtitles("fr"));
+  EXPECT_NE(*CLanguagePreference::ForSubtitles("forced_only"),
+            *CLanguagePreference::ForSubtitles("fr"));
 }
 
 TEST(TestLanguagePreference, AStoredAddonLanguageNameIsALanguage)

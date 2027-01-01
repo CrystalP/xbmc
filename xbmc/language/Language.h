@@ -31,7 +31,6 @@ using LanguageResourcePtr = std::shared_ptr<ADDON::CLanguageResource>;
 constexpr std::string_view languageSettingDefault = "default";
 constexpr std::string_view languageSettingOriginal = "original";
 constexpr std::string_view audioLanguageSettingMediaDefault = "mediadefault";
-constexpr std::string_view subtitleLanguageSettingNone = "none";
 constexpr std::string_view subtitleLanguageSettingForcedOnly = "forced_only";
 
 /*!
@@ -50,7 +49,6 @@ public:
     FollowUI, //!< whichever language the interface is in
     MediaDefault, //!< whatever the media itself presents first - audio only
     Original, //!< the track carrying the work's original language
-    Off, //!< nothing at all - subtitles only; not None, which X11 defines as a macro
     ForcedOnly, //!< only tracks marked forced - subtitles only
   };
 

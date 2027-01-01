@@ -301,6 +301,18 @@ constexpr GenericSettingsMigrationTest genericMigrationTests[]{
      R"(<defaultvideosettings /><setting id="subtitles.defaultvisibility" default="true">1</setting>)"},
     {5, 6, R"(<defaultvideosettings><showsubtitles>false</showsubtitles></defaultvideosettings>)",
      R"(<defaultvideosettings /><setting id="subtitles.defaultvisibility">0</setting>)"},
+    // Version 6 - language preference none removal
+    {5, 6,
+     R"(<defaultvideosettings><showsubtitles>true</showsubtitles></defaultvideosettings><setting id="locale.subtitlelanguage">none</setting>)",
+     R"(<defaultvideosettings /><setting id="subtitles.defaultvisibility">0</setting>)"},
+    {5, 6,
+     R"(<defaultvideosettings><showsubtitles>false</showsubtitles></defaultvideosettings><setting id="locale.subtitlelanguage">none</setting>)",
+     R"(<defaultvideosettings /><setting id="subtitles.defaultvisibility">0</setting>)"},
+    {5, 6,
+     R"(<defaultvideosettings><showsubtitles>true</showsubtitles></defaultvideosettings><setting id="locale.subtitlelanguage">forced_only</setting>)",
+     R"(<defaultvideosettings /><setting id="locale.subtitlelanguage">forced_only</setting><setting id="subtitles.defaultvisibility" default="true">1</setting>)"},
+    {5, 6, R"(<setting id="locale.subtitlelanguage">none</setting>)",
+     R"(<setting id="subtitles.defaultvisibility">0</setting>)"},
 };
 
 class TestGenericSettingsMigration

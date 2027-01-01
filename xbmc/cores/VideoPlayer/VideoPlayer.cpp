@@ -133,7 +133,6 @@ private:
   bool m_isPrefOriginal;
   bool m_isPrefForced;
   bool m_isPrefHearingImp;
-  bool m_isSubNone;
   bool m_hideSameAudioLang;
   int m_subStream;
 
@@ -150,15 +149,14 @@ public:
   {
     auto settings = CServiceBroker::GetSettingsComponent()->GetSettings();
 
-    // None, original and forced only name no language, so they are asked of the preference
+    // "Original" and "Forced only" name no language, so they are asked of the preference
     const CLanguagePreference& preference{CLanguage::GetInstance().SubtitlePreference()};
 
-    m_isSubNone = preference.Is(CLanguagePreference::Kind::Off);
     m_isPrefOriginal = preference.Is(CLanguagePreference::Kind::Original);
     m_isPrefForced = preference.Is(CLanguagePreference::Kind::ForcedOnly);
     m_isPrefHearingImp = settings->GetBool(CSettings::SETTING_ACCESSIBILITY_SUBHEARING);
-    // The setting keeps its value while disabled for none and forced_only
-    m_hideSameAudioLang = !m_isSubNone && !m_isPrefForced &&
+    // The setting keeps its value while disabled for forced_only
+    m_hideSameAudioLang = !m_isPrefForced &&
                           settings->GetBool(CSettings::SETTING_SUBTITLES_HIDESAMEAUDIOLANGUAGE);
 
     // The subtitle setting, falling back to the audio setting where it names no language. Where
@@ -206,9 +204,6 @@ public:
   {
     if (ss.type_index == m_subStream)
       return false;
-
-    if (m_isSubNone)
-      return true;
 
     const bool isExternal = STREAM_SOURCE_MASK(ss.source) == STREAM_SOURCE_DEMUX_SUB ||
                             STREAM_SOURCE_MASK(ss.source) == STREAM_SOURCE_TEXT;
